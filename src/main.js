@@ -64,3 +64,90 @@ export function gradeCalculator(prelim, midterm, finals, lab) {
 
     return 5.0;
 }
+
+
+export function login(email, password) {
+
+  // EMAIL CHECKS
+  if (email === null || email === undefined || email === "") {
+    throw new Error("Email is empty");
+  }
+
+  if (!email.includes("@")) {
+    throw new Error("Email Error");
+  }
+
+  const domain = email.split("@")[1];
+  if (!domain || !domain.includes(".")) {
+    throw new Error("Invalid email");
+  }
+
+  // PASSWORD CHECKS
+  if (password === null || password === undefined) {
+    throw new Error("Password is empty");
+  }
+
+  if (password === "") {
+    throw new Error("Password is empty");
+  }
+
+  if (password.length < 8) {
+    throw new Error("Weak Password");
+  }
+
+  // CREDENTIALS CHECK
+  const validEmail    = "juandelacruz@email.com";
+  const validPassword = "Str0ngp@ssword";
+
+  if (email !== validEmail || password !== validPassword) {
+    return "Incorrect email or password";
+  }
+
+  return "Login Successful";
+}
+
+// export function login(email, password){
+//     const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+//     const passPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+//     const correctEmail = "juandelacruz@email.com";
+//     const correctPass = "Str0ngp@ssword";
+
+
+//     if (email == null || email.trim() === '') {
+//         throw new Error('Email is required');
+//     }
+
+
+//     if (password == null || password === '') {
+//         throw new Error('Password is required');
+//     }
+
+//     if (!emailPattern.test(email)) {
+//         throw new Error('Invalid email');
+//     }
+
+//     if (password.length < 9) {
+//         throw new Error('Password must be at least 8 characters long');
+//     }
+
+//     if (!passPattern.test(password)) {
+//         throw new Error('Weak Password');
+//     }
+
+//     if (email !== correctEmail && password !== correctPass) {
+//         return 'Incorrect email or password';
+//     }
+
+//     if (email !== correctEmail) {
+//         throw new Error('Invalid email');
+//     }
+
+//     if (password !== correctPass) {
+//         throw new Error('Incorrect email or password');
+//     }
+
+//     return 'Login Successful';
+// }
+
+
